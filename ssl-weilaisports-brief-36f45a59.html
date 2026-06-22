@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纬来体育 · 轻量导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f9fafc;
+            color: #1e2a3a;
+            line-height: 1.65;
+            padding: 0 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 760px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 0 4rem;
+        }
+
+        /* 顶部导航 */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0 1.5rem;
+            border-bottom: 1px solid #e6eaf0;
+            margin-bottom: 2.5rem;
+        }
+
+        .top-nav .brand {
+            font-weight: 560;
+            font-size: 1.15rem;
+            letter-spacing: 0.3px;
+            color: #0f1d2e;
+            text-decoration: none;
+        }
+
+        .top-nav .brand span {
+            color: #2b6c9e;
+        }
+
+        .top-nav .brand:hover {
+            opacity: 0.82;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3b4d62;
+            transition: color 0.2s;
+            padding: 0.2rem 0;
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #1a344d;
+            border-bottom-color: #9bb7d4;
+        }
+
+        /* hero */
+        .hero {
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 520;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            color: #152433;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #3f556b;
+            max-width: 600px;
+        }
+
+        /* 核心介绍 */
+        .core-intro {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 2rem 2.2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0,0,0,0.03);
+            border: 1px solid #edf1f7;
+        }
+
+        .core-intro h2 {
+            font-weight: 470;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #172c42;
+        }
+
+        .core-intro p {
+            margin-bottom: 1rem;
+            color: #2a3f56;
+        }
+
+        .core-intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .inline-link {
+            color: #1e5681;
+            text-decoration: none;
+            font-weight: 480;
+            border-bottom: 1px solid #bacee0;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .inline-link:hover {
+            color: #0a3353;
+            border-bottom-color: #1e5681;
+        }
+
+        /* 三个场景模块 */
+        .scenes-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.6rem 2rem;
+            border: 1px solid #e7ecf3;
+            transition: box-shadow 0.2s;
+        }
+
+        .scene-card:hover {
+            box-shadow: 0 6px 18px rgba(23, 44, 66, 0.04);
+        }
+
+        .scene-card h3 {
+            font-weight: 480;
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            color: #1a3149;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .scene-card h3::before {
+            content: "·";
+            font-weight: 400;
+            color: #5f7f9e;
+            font-size: 1.6rem;
+            line-height: 1;
+            margin-right: 0.1rem;
+        }
+
+        .scene-card p {
+            color: #3c546d;
+            font-size: 0.95rem;
+            margin-left: 1.1rem;
+        }
+
+        /* 常见说明 */
+        .faq-section {
+            margin-bottom: 2rem;
+        }
+
+        .faq-section h2 {
+            font-weight: 470;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: #172c42;
+        }
+
+        .faq-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e6ecf3;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item .q {
+            font-weight: 500;
+            color: #1f3851;
+            margin-bottom: 0.3rem;
+            font-size: 0.98rem;
+        }
+
+        .faq-item .a {
+            color: #486076;
+            font-size: 0.92rem;
+            padding-left: 0.3rem;
+        }
+
+        .footnote {
+            font-size: 0.85rem;
+            color: #6c819a;
+            margin-top: 2.5rem;
+            border-top: 1px solid #e3e9f1;
+            padding-top: 1.5rem;
+            text-align: left;
+        }
+
+        /* 响应式 */
+        @media (max-width: 550px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .core-intro {
+                padding: 1.5rem 1.2rem;
+            }
+            .scene-card {
+                padding: 1.2rem 1.2rem;
+            }
+            .scene-card p {
+                margin-left: 0.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 0.8rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <a href="#" class="brand"><span>纬来</span>体育</a>
+        <div class="nav-links">
+            <a href="#scene-1">观赛</a>
+            <a href="#scene-2">收藏</a>
+            <a href="#scene-3">资讯</a>
+            <a href="#faq">说明</a>
+        </div>
+    </nav>
+
+    <!-- hero -->
+    <section class="hero">
+        <h1>再次访问，就像回家</h1>
+        <p>熟悉的赛场节奏，清晰的导航入口。将 <a href="https://ssl-weilaisports.com" class="inline-link">纬来体育</a> 加入收藏，随时回到你关注的世界。</p>
+    </section>
+
+    <!-- 核心介绍 -->
+    <section class="core-intro">
+        <h2>一站聚合 · 常看常新</h2>
+        <p>很多人习惯在浏览器里保留几个常去的站点，而体育直播与回放正是其中之一。不论你关注的是联赛、杯赛还是专项赛事，<a href="https://ssl-weilaisports.com" class="inline-link">纬来体育</a> 始终提供清晰稳定的观看路径。</p>
+        <p>页面结构轻量，加载迅速，没有冗余干扰。你可以把它当作一个可靠的起点——打开即是赛场，收藏即是习惯。</p>
+    </section>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes-grid" id="scene-1">
+        <div class="scene-card">
+            <h3>直播追赛</h3>
+            <p>比赛日打开 <a href="https://ssl-weilaisports.com" class="inline-link">纬来体育</a>，从列表进入直播流，省去临时搜索的麻烦。适合有固定观赛习惯的你。</p>
+        </div>
+        <div class="scene-card" id="scene-2">
+            <h3>收藏与回访</h3>
+            <p>把链接存进书签或浏览器主页，每次想看时直接唤起。无广告弹窗干扰，保留纯粹的导航体验。</p>
+        </div>
+        <div class="scene-card" id="scene-3">
+            <h3>赛后资讯</h3>
+            <p>除了直播，平台也提供赛果、集锦等基础内容。适合错过直播后快速了解战况，保持信息同步。</p>
+        </div>
+    </div>
+
+    <!-- 常见说明 FAQ 摘要 -->
+    <section class="faq-section" id="faq">
+        <h2>常见说明</h2>
+        <div class="faq-item">
+            <div class="q">是否需要注册或登录？</div>
+            <div class="a">大部分直播和回放内容可直接观看，部分功能依平台设置而定，建议直接体验。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">移动端是否兼容？</div>
+            <div class="a">页面适配手机与平板，浏览器直接打开即可，无需额外应用。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">如何保持访问稳定？</div>
+            <div class="a">推荐将 <a href="https://ssl-weilaisports.com" class="inline-link">纬来体育</a> 添加至浏览器书签栏，方便随时回访。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">内容更新频率如何？</div>
+            <div class="a">赛事直播根据赛程动态更新，回放与集锦通常在比赛结束后一段时间内上线。</div>
+        </div>
+    </section>
+
+    <!-- 收尾 -->
+    <div class="footnote">
+        持续关注你喜欢的联赛与队伍，从一次收藏开始。<br>
+        页面仅作导航介绍，实际内容以 <a href="https://ssl-weilaisports.com" class="inline-link">纬来体育</a> 官方呈现为准。
+    </div>
+
+</div>
+</body>
+</html>
